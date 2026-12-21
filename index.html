@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NewsDesk brings you the latest news and updates.">
+  <title>NewsDesk — Latest News & Updates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="topline"><div class="wrap topline-inner"><span id="today-label">News that matters</span><span>Independent • Informative • Accessible</span></div></div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">N</span><span>News<span class="brand-accent">Desk</span><small>THE WORLD, IN CONTEXT</small></span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <nav id="main-nav">
+        <a href="#home" class="active" data-category="All">Home</a>
+        <a href="#latest" data-category="India">India</a>
+        <a href="#latest" data-category="World">World</a>
+        <a href="#latest" data-category="Business">Business</a>
+        <a href="#latest" data-category="Technology">Technology</a>
+        <a href="#latest" data-category="Sports">Sports</a>
+        <a href="#latest" data-category="Entertainment">Entertainment</a>
+      </nav>
+      <label class="language-select"><span class="sr-only">Language</span>
+        <select id="language-select" aria-label="Choose language">
+          <option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> YOUR DAILY BRIEFING</span>
+        <h1>Stay informed.<br><em>Stay ahead.</em></h1>
+        <p>Clear, useful coverage of the stories shaping India and the world — all in one place.</p>
+        <a class="button button-dark" href="#latest">Explore latest news <span>↗</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Abstract editorial illustration">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-card"><span>THE DAILY EDIT</span><strong>NEWS<br>WITHOUT<br>THE NOISE.</strong><small>FACTS · CONTEXT · PERSPECTIVE</small></div>
+        <div class="art-dot dot-one"></div><div class="art-dot dot-two"></div>
+      </div>
+    </section>
+
+    <section class="ticker"><div class="wrap ticker-inner"><span class="ticker-label">LATEST</span><span id="ticker-text">Welcome to NewsDesk. Fresh stories will appear here.</span><span class="ticker-arrow">↗</span></div></section>
+
+    <section class="wrap content-section" id="latest">
+      <div class="section-heading">
+        <div><span class="eyebrow">WHAT'S HAPPENING</span><h2>Latest stories<span class="heading-dot">.</span></h2></div>
+        <div class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="Search stories..." aria-label="Search stories"></div>
+      </div>
+      <div class="filter-row" id="category-filters">
+        <button class="filter-chip selected" data-filter="All">All stories</button>
+        <button class="filter-chip" data-filter="India">India</button>
+        <button class="filter-chip" data-filter="World">World</button>
+        <button class="filter-chip" data-filter="Business">Business</button>
+        <button class="filter-chip" data-filter="Technology">Technology</button>
+        <button class="filter-chip" data-filter="Sports">Sports</button>
+        <button class="filter-chip" data-filter="Entertainment">Entertainment</button>
+        <button class="filter-chip" data-filter="Lifestyle">Lifestyle</button>
+      </div>
+      <div id="stories-grid" class="stories-grid">
+        <div class="loading-state">Loading the latest stories<span>…</span></div>
+      </div>
+      <p id="empty-state" class="empty-state" hidden>No stories found. Try another search or category.</p>
+      <div class="section-foot"><span id="story-count">Latest updates from NewsDesk</span><a href="admin.html">Admin login ↗</a></div>
+    </section>
+
+    <section class="newsletter-band">
+      <div class="wrap newsletter-inner"><div><span class="eyebrow">THE NEWS, SIMPLIFIED</span><h2>Curiosity is a good habit.</h2><p>Visit NewsDesk for the stories worth your time.</p></div><a class="button button-light" href="#latest">Read the latest <span>↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand brand-footer" href="#"><span class="brand-mark">N</span><span>News<span class="brand-accent">Desk</span><small>THE WORLD, IN CONTEXT</small></span></a><div class="footer-links"><a href="#home">Home</a><a href="#latest">Latest news</a><a href="admin.html">Admin</a></div><span class="copyright">© <span id="year"></span> NewsDesk. All rights reserved.</span></div></footer>
+
+  <dialog id="article-dialog" class="article-dialog"><button class="dialog-close" id="dialog-close" aria-label="Close article">×</button><article id="article-detail"></article></dialog>
+</body>
+</html>
