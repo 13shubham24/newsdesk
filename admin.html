@@ -22,8 +22,13 @@
             <label>Headline<input id="title" maxlength="180" required placeholder="Write a clear, accurate headline"></label>
             <div class="form-two"><label>Language<select id="language" required><option value="en">English</option><option value="hi">Hindi</option><option value="pa">Punjabi</option></select></label><label>Category<select id="category"><option>India</option><option>World</option><option>Business</option><option>Technology</option><option>Sports</option><option>Entertainment</option><option>Lifestyle</option><option>Education</option><option>Health</option></select></label></div>
             <label>Short summary<textarea id="excerpt" rows="3" maxlength="300" placeholder="A short summary shown on the homepage"></textarea></label>
-            <label>Article image URL <span class="optional">(optional)</span><input id="image-url" type="url" placeholder="https://example.com/image.jpg"></label>
-            <label>Full article<textarea id="content" rows="10" required placeholder="Write your article here. Verify facts and sources before publishing."></textarea></label>
+<label>Upload article photo <span class="optional">(optional)</span>
+  <input id="image-file" type="file" accept="image/*">
+</label>
+
+<label>Article image URL <span class="optional">(optional)</span>
+  <input id="image-url" type="url" placeholder="https://example.com/image.jpg">
+</label>            <label>Full article<textarea id="content" rows="10" required placeholder="Write your article here. Verify facts and sources before publishing."></textarea></label>
             <div class="form-two"><label>Publishing status<select id="status"><option value="draft">Save as draft</option><option value="published">Publish now</option></select></label><div class="form-actions"><button class="button button-dark" type="submit" id="save-button">Save story <span>↗</span></button><button class="outline-button" type="button" id="reset-button">Clear</button></div></div>
             <p id="editor-message" class="form-message" role="status"></p>
           </form>
