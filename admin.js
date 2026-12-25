@@ -46,15 +46,80 @@ $("admin-articles").addEventListener("click",async e=>{
   }
   if(del&&confirm("Delete this story permanently?")){const {error}=await db.from("articles").delete().eq("id",del);if(error)message("editor-message",error.message);else{message("editor-message","Story deleted.",false);loadAdminArticles();}}
 });
-$("article-form").addEventListener("submit",async e=>{
-  e.preventDefault();if(!db||!currentUser)return;
-  const id=$("article-id").value;
-  const payload={title:$("title").value.trim(),language:$("language").value,category:$("category").value,excerpt:$("excerpt").value.trim(),image_url:$("image-url").value.trim()||null,content:$("content").value.trim(),status:$("status").value,updated_at:new Date().toISOString()};
-  if(!payload.title||!payload.content){message("editor-message","Headline and full article are required.");return;}
-  $("save-button").disabled=true;message("editor-message","Saving…",false);
-  const result=id?await db.from("articles").update(payload).eq("id",id):await db.from("articles").insert({...payload,author_id:currentUser.id});
-  $("save-button").disabled=false;
-  if(result.error){message("editor-message",result.error.message);return;}
-  message("editor-message",payload.status==="published"?"Story published successfully.":"Draft saved successfully.",false);resetForm();loadAdminArticles();
+
+$("article-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!db || !currentUser) return;
+
+  const id = $("article-id").value;
+  const file = $("image-file").files[0];
+
+  const payload = {
+    title: $("title").value.trim(),
+    language: $("language").value,
+    category: $("category").value,
+    excerpt: $("excerpt").value.trim(),
+    image_url: $("image-url").value.trim() || null,
+    content: $("content").value.trim(),
+    status: $("status").value,
+    updated_at: new Date().toISOString()
+  };
+
+  if (!payload.title || !payload.content) {
+    message("editor-message", "Headline and full article are required.");
+    return;
+  }
+
+  $("save-button").disabled = true;
+  message("editor-message", "Saving…", false);
+
+  try {
+    // Upload selected image to Supabase Storage
+    if (file) {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+      const filePath = `${currentUser.id}/${Date.now()}-${safeName}`;
+
+      const upload = await db.storage
+        .from("news-images")
+        .upload(filePath, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (upload.error) throw upload.error;
+
+      const { data } = db.storage
+        .from("news-images")
+        .getPublicUrl(upload.data.path);
+
+      payload.image_url = data.publicUrl;
+    }
+
+    const result = id
+      ? await db.from("articles").update(payload).eq("id", id)
+      : await db.from("articles").insert({
+          ...payload,
+          author_id: currentUser.id
+        });
+
+    if (result.error) throw result.error;
+
+    message(
+      "editor-message",
+      payload.status === "published"
+        ? "Story published successfully."
+        : "Draft saved successfully.",
+      false
+    );
+
+    resetForm();
+    loadAdminArticles();
+
+  } catch (error) {
+    message("editor-message", error.message || "Image upload failed.");
+  } finally {
+    $("save-button").disabled = false;
+  }
 });
+
 checkSession();
